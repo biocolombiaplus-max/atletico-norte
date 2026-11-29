@@ -20,7 +20,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>
-var APP_VER='9.48';
+var APP_VER='9.49';
 // ── Version-check: bypasses Cloudflare CDN cache via unique timestamp URL ──
 // Works even when the SW is unregistered (e.g. users stuck on v8.98).
 // /version.json?_t=TIMESTAMP is always a CDN cache-miss → fetches live file.
@@ -8193,6 +8193,329 @@ async function loadNotifHist(){
     var destLbl=n.dest==='all'?'Todos':n.dest&&n.dest.startsWith('t')?'Equipo: '+tn(parseInt(n.dest.slice(1))):n.socio||n.dest||'?';
     return'<div style="background:var(--b3);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:7px"><div style="font-size:11px;font-weight:800;color:var(--t)">'+n.title+'</div><div style="font-size:9.5px;color:var(--m);margin-top:3px">'+n.body+'</div><div style="font-size:8.5px;color:var(--dm);margin-top:4px">'+fmt+' → '+destLbl+'</div></div>';
   }).join('');
+}
+
+// ══════════════════════════════════════════════════════════════════
+// POPUP CAMPEÓN — Ind. Santa Fe · Gran Final S2 2026
+// ══════════════════════════════════════════════════════════════════
+(function(){
+  // Show once per session
+  if(sessionStorage.getItem('gf_popup_seen')) return;
+  // Delay so app finishes rendering first
+  setTimeout(function(){
+    sessionStorage.setItem('gf_popup_seen','1');
+    _buildChampPopup();
+  }, 1200);
+})();
+
+function _buildChampPopup(){
+  // ── CSS ──────────────────────────────────────────────────────────
+  var css=`
+#gf-overlay{
+  position:fixed;inset:0;z-index:9999;
+  background:rgba(4,5,14,.82);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;
+  animation:gfFadeIn .35s ease both;
+}
+@keyframes gfFadeIn{from{opacity:0}to{opacity:1}}
+#gf-card{
+  background:linear-gradient(160deg,#0d1326 0%,#09101e 55%,#0d1222 100%);
+  border:1.5px solid rgba(245,197,24,.22);
+  border-radius:28px;
+  width:100%;max-width:420px;
+  overflow:hidden;
+  box-shadow:0 0 0 1px rgba(245,197,24,.07),0 12px 70px rgba(0,0,0,.8),
+    0 0 90px rgba(200,16,46,.14),0 0 140px rgba(245,197,24,.07);
+  animation:gfSlideUp .48s cubic-bezier(.22,1,.36,1) both;
+  position:relative;
+  max-height:92vh;overflow-y:auto;
+}
+@keyframes gfSlideUp{from{transform:translateY(44px);opacity:0}to{transform:translateY(0);opacity:1}}
+#gf-card::-webkit-scrollbar{width:0}
+.gf-topbar{
+  height:5px;
+  background:linear-gradient(90deg,#6a3200,#c97d00,#f8c000,#FFD700,#ffe88a,#FFD700,#f8c000,#c97d00,#6a3200);
+}
+.gf-hero{
+  padding:26px 20px 18px;text-align:center;position:relative;
+}
+.gf-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(200,16,46,.2) 0%,transparent 68%);
+  pointer-events:none;
+}
+.gf-sparkle{position:absolute;top:14px;right:18px;font-size:18px;opacity:.55;animation:gfSpin 5s linear infinite;}
+.gf-sparkle2{position:absolute;top:22px;left:18px;font-size:13px;opacity:.4;animation:gfSpin 7s linear infinite reverse;}
+@keyframes gfSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.gf-trophy{
+  font-size:72px;line-height:1;display:block;margin-bottom:6px;
+  filter:drop-shadow(0 0 28px rgba(245,197,24,.75));
+  animation:gfBounce 2.2s ease-in-out infinite;
+}
+@keyframes gfBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.05)}}
+.gf-eyebrow{
+  font-size:10px;font-weight:700;letter-spacing:5px;
+  color:rgba(245,197,24,.72);text-transform:uppercase;margin-bottom:4px;
+}
+.gf-title{
+  font-size:46px;font-weight:900;line-height:1;letter-spacing:2px;
+  background:linear-gradient(180deg,#fff 0%,#ffe8a0 40%,#f5c518 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:14px;
+}
+.gf-badge{
+  width:88px;height:88px;margin:0 auto 10px;
+  background:linear-gradient(135deg,#8a0a1e,#c8102e);
+  border-radius:50%;border:3px solid #FFD700;
+  box-shadow:0 0 36px rgba(200,16,46,.45),0 0 70px rgba(245,197,24,.18);
+  display:flex;align-items:center;justify-content:center;
+  font-size:34px;
+  animation:gfGlow 2.8s ease-in-out infinite;
+}
+@keyframes gfGlow{
+  0%,100%{box-shadow:0 0 36px rgba(200,16,46,.45),0 0 70px rgba(245,197,24,.18)}
+  50%{box-shadow:0 0 52px rgba(200,16,46,.65),0 0 100px rgba(245,197,24,.3)}
+}
+.gf-team-name{font-size:26px;font-weight:900;letter-spacing:1px;color:#fff;margin-bottom:3px;}
+.gf-team-sub{font-size:12px;color:rgba(255,255,255,.45);letter-spacing:1px;}
+.gf-score{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.28);
+  border-radius:50px;padding:5px 18px;margin-top:10px;
+}
+.gf-score-num{font-size:20px;font-weight:900;color:#fff;}
+.gf-score-team{font-size:11px;font-weight:600;color:rgba(255,255,255,.45);}
+.gf-rule{
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(245,197,24,.45),transparent);
+  margin:0 20px;
+}
+.gf-sponsor{
+  margin:14px 20px 0;
+  padding:12px 18px;
+  background:linear-gradient(135deg,rgba(245,197,24,.09),rgba(245,197,24,.03));
+  border:1px solid rgba(245,197,24,.2);
+  border-radius:16px;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  flex-direction:column;
+}
+.gf-sp-label{font-size:9px;font-weight:700;letter-spacing:4px;color:rgba(255,255,255,.38);text-transform:uppercase;margin-bottom:2px;}
+.gf-sp-name{
+  font-size:22px;font-weight:900;letter-spacing:1px;
+  background:linear-gradient(90deg,#c8a000,#FFD700,#c8a000);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.gf-survey{padding:16px 20px 4px;}
+.gf-sv-title{
+  font-size:10px;font-weight:700;letter-spacing:4px;
+  color:rgba(245,197,24,.72);text-transform:uppercase;text-align:center;margin-bottom:14px;
+}
+.gf-q{margin-bottom:16px;}
+.gf-q-label{font-size:14px;font-weight:600;color:#e8eeff;margin-bottom:9px;line-height:1.4;}
+.gf-stars{display:flex;gap:5px;justify-content:center;}
+.gf-star{
+  font-size:30px;cursor:pointer;
+  filter:grayscale(1) opacity(.32);
+  transition:transform .14s,filter .14s;
+}
+.gf-star.on{filter:drop-shadow(0 0 8px rgba(245,197,24,.8));transform:scale(1.12);}
+.gf-chips{display:flex;flex-wrap:wrap;gap:7px;}
+.gf-chip{
+  padding:7px 13px;border-radius:50px;
+  border:1.5px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.05);
+  font-size:12px;font-weight:500;color:rgba(255,255,255,.55);
+  cursor:pointer;transition:all .17s;user-select:none;
+}
+.gf-chip:hover{border-color:rgba(245,197,24,.5);color:#e8eeff;}
+.gf-chip.gf-sel{
+  border-color:#FFD700;background:rgba(245,197,24,.14);
+  color:#FFD700;font-weight:700;
+}
+.gf-textarea{
+  width:100%;background:rgba(255,255,255,.05);
+  border:1.5px solid rgba(255,255,255,.1);border-radius:12px;
+  padding:11px 13px;color:#e8eeff;font-size:13px;font-family:inherit;
+  resize:none;outline:none;transition:border-color .17s;
+}
+.gf-textarea::placeholder{color:rgba(255,255,255,.3);}
+.gf-textarea:focus{border-color:rgba(245,197,24,.5);}
+.gf-actions{padding:14px 20px 22px;display:flex;flex-direction:column;gap:9px;}
+.gf-btn-main{
+  width:100%;padding:15px;border:none;border-radius:50px;cursor:pointer;
+  background:linear-gradient(90deg,#c97d00,#f8c000,#FFD700,#f8c000,#c97d00);
+  font-size:14px;font-weight:900;color:#1a0800;letter-spacing:.8px;
+  box-shadow:0 4px 24px rgba(245,197,24,.35);transition:transform .14s,box-shadow .14s;
+}
+.gf-btn-main:hover{transform:translateY(-2px);box-shadow:0 8px 36px rgba(245,197,24,.5);}
+.gf-btn-skip{
+  width:100%;padding:12px;border:1.5px solid rgba(255,255,255,.1);border-radius:50px;
+  background:transparent;font-size:13px;font-weight:600;color:rgba(255,255,255,.4);
+  cursor:pointer;transition:border-color .17s,color .17s;
+}
+.gf-btn-skip:hover{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.7);}
+.gf-success{
+  display:none;padding:36px 24px;text-align:center;
+}
+.gf-success.show{display:block;}
+.gf-si{font-size:54px;display:block;margin-bottom:12px;animation:gfBounce 2s ease-in-out infinite;}
+.gf-sh{font-size:24px;font-weight:900;color:#FFD700;margin-bottom:8px;}
+.gf-sp{font-size:14px;color:rgba(255,255,255,.5);line-height:1.6;}
+`;
+  var style=document.createElement('style');
+  style.textContent=css;
+  document.head.appendChild(style);
+
+  // ── HTML ─────────────────────────────────────────────────────────
+  var el=document.createElement('div');
+  el.id='gf-overlay';
+  el.innerHTML=`
+<div id="gf-card">
+  <div class="gf-topbar"></div>
+  <div class="gf-hero" id="gf-hero">
+    <span class="gf-sparkle">✦</span>
+    <span class="gf-sparkle2">✦</span>
+    <span class="gf-trophy">🏆</span>
+    <p class="gf-eyebrow">Liga Interna · S2 2026</p>
+    <h2 class="gf-title">¡CAMPEÓN!</h2>
+    <div class="gf-badge">⚽</div>
+    <p class="gf-team-name">IND. SANTA FE</p>
+    <p class="gf-team-sub">Atlético Norte F.C. · Gran Final 2026</p>
+    <div class="gf-score">
+      <span class="gf-score-team">SNF</span>
+      <span class="gf-score-num">•</span>
+      <span class="gf-score-team">NAL</span>
+    </div>
+  </div>
+
+  <div class="gf-rule"></div>
+
+  <div class="gf-sponsor">
+    <p class="gf-sp-label">Patrocinado por</p>
+    <p class="gf-sp-name">BIOMarketing</p>
+  </div>
+
+  <div class="gf-rule" style="margin-top:14px"></div>
+
+  <div class="gf-survey">
+    <p class="gf-sv-title">📊 &nbsp;Tu opinión importa</p>
+
+    <div class="gf-q">
+      <p class="gf-q-label">¿Cómo calificarías la app del torneo?</p>
+      <div class="gf-stars" id="gf-stars">
+        <span class="gf-star" data-v="1">⭐</span>
+        <span class="gf-star" data-v="2">⭐</span>
+        <span class="gf-star" data-v="3">⭐</span>
+        <span class="gf-star" data-v="4">⭐</span>
+        <span class="gf-star" data-v="5">⭐</span>
+      </div>
+    </div>
+
+    <div class="gf-q">
+      <p class="gf-q-label">¿Qué función te gustó más?</p>
+      <div class="gf-chips">
+        <span class="gf-chip" data-g="q2">Fixture</span>
+        <span class="gf-chip" data-g="q2">Tabla de posiciones</span>
+        <span class="gf-chip" data-g="q2">Goleadores</span>
+        <span class="gf-chip" data-g="q2">Bracket / Llave</span>
+        <span class="gf-chip" data-g="q2">Imágenes para redes</span>
+      </div>
+    </div>
+
+    <div class="gf-q">
+      <p class="gf-q-label">¿Te gustaría que se implementara el próximo año con más funciones?</p>
+      <div class="gf-chips">
+        <span class="gf-chip" data-g="q3">¡Sí! 🔥</span>
+        <span class="gf-chip" data-g="q3">Tal vez</span>
+        <span class="gf-chip" data-g="q3">No</span>
+      </div>
+    </div>
+
+    <div class="gf-q">
+      <p class="gf-q-label">¿Qué agregarías o mejorarías?</p>
+      <textarea class="gf-textarea" id="gf-sug" rows="3" placeholder="Escribe tu sugerencia…"></textarea>
+    </div>
+  </div>
+
+  <div class="gf-success" id="gf-success">
+    <span class="gf-si">🎉</span>
+    <h3 class="gf-sh">¡Gracias!</h3>
+    <p class="gf-sp">Tu opinión nos ayuda a mejorar.<br>¡Nos vemos la próxima temporada! 🏟️</p>
+    <div class="gf-sponsor" style="margin:20px 0 0">
+      <p class="gf-sp-label">Con el apoyo de</p>
+      <p class="gf-sp-name">BIOMarketing</p>
+    </div>
+  </div>
+
+  <div class="gf-actions" id="gf-actions">
+    <button class="gf-btn-main" onclick="_gfSubmit()">Enviar respuestas ✓</button>
+    <button class="gf-btn-skip" onclick="_gfClose()">Ahora no</button>
+  </div>
+</div>`;
+  document.body.appendChild(el);
+
+  // ── Score from Firebase ──────────────────────────────────────────
+  if(typeof db!=='undefined'){
+    db.ref('/resultados/1021').once('value',function(s){
+      var r=s.val();
+      if(r&&r.l!==undefined&&r.v!==undefined){
+        document.querySelector('.gf-score').innerHTML=
+          '<span class="gf-score-team">SNF</span>'
+          +'<span class="gf-score-num" style="font-size:24px;font-weight:900;color:#fff">'+r.l+' - '+r.v+'</span>'
+          +'<span class="gf-score-team">NAL</span>';
+      }
+    });
+  }
+
+  // ── Stars ────────────────────────────────────────────────────────
+  var gfRating=0;
+  document.querySelectorAll('.gf-star').forEach(function(s){
+    s.addEventListener('click',function(){
+      gfRating=+s.dataset.v;
+      document.querySelectorAll('.gf-star').forEach(function(el,i){
+        el.classList.toggle('on',i<gfRating);
+      });
+    });
+  });
+
+  // ── Chips ────────────────────────────────────────────────────────
+  document.querySelectorAll('.gf-chip').forEach(function(c){
+    c.addEventListener('click',function(){
+      var g=c.dataset.g;
+      document.querySelectorAll('.gf-chip[data-g="'+g+'"]').forEach(function(x){x.classList.remove('gf-sel');});
+      c.classList.add('gf-sel');
+    });
+  });
+}
+
+function _gfSubmit(){
+  // Save to Firebase survey node
+  if(typeof db!=='undefined'){
+    var resp={
+      ts:Date.now(),
+      rating:+(document.querySelectorAll('.gf-star.on').length)||0,
+      favorite:(document.querySelector('.gf-chip[data-g="q2"].gf-sel')||{}).textContent||'',
+      nextYear:(document.querySelector('.gf-chip[data-g="q3"].gf-sel')||{}).textContent||'',
+      sugerencia:(document.getElementById('gf-sug')||{}).value||''
+    };
+    db.ref('/encuesta_gf').push(resp).catch(function(){});
+  }
+  // Show success
+  document.getElementById('gf-hero').style.display='none';
+  document.getElementById('gf-actions').style.display='none';
+  document.querySelectorAll('.gf-rule,.gf-sponsor,.gf-survey').forEach(function(e){e.style.display='none';});
+  var succ=document.getElementById('gf-success');succ.style.display='block';
+  succ.classList.add('show');
+  setTimeout(_gfClose,4000);
+}
+
+function _gfClose(){
+  var ov=document.getElementById('gf-overlay');
+  if(!ov)return;
+  ov.style.transition='opacity .3s';ov.style.opacity='0';
+  setTimeout(function(){if(ov.parentNode)ov.parentNode.removeChild(ov);},320);
 }
 </script>
 </body>
