@@ -20,7 +20,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>
-var APP_VER='9.50';
+var APP_VER='9.51';
 // ── Version-check: bypasses Cloudflare CDN cache via unique timestamp URL ──
 // Works even when the SW is unregistered (e.g. users stuck on v8.98).
 // /version.json?_t=TIMESTAMP is always a CDN cache-miss → fetches live file.
@@ -3509,6 +3509,10 @@ function onOut(){
     var b=document.getElementById('invBanner');
     if(b&&!cu)b.style.display='flex';
   },3000);
+  // Popup campeón — show after app renders
+  setTimeout(function(){
+    if(!document.getElementById('gf-overlay'))_buildChampPopup();
+  },400);
 }
 
 // ── FIXTURE ──
@@ -8197,10 +8201,8 @@ async function loadNotifHist(){
 
 // ══════════════════════════════════════════════════════════════════
 // POPUP CAMPEÓN — Ind. Santa Fe · Gran Final S2 2026
+// (invocado desde onOut() después de que el app renderiza)
 // ══════════════════════════════════════════════════════════════════
-(function(){
-  _buildChampPopup();
-})();
 
 function _buildChampPopup(){
   // ── CSS ──────────────────────────────────────────────────────────
