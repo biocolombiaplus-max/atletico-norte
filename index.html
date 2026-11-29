@@ -20,7 +20,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>
-var APP_VER='9.49';
+var APP_VER='9.50';
 // ── Version-check: bypasses Cloudflare CDN cache via unique timestamp URL ──
 // Works even when the SW is unregistered (e.g. users stuck on v8.98).
 // /version.json?_t=TIMESTAMP is always a CDN cache-miss → fetches live file.
@@ -8199,13 +8199,7 @@ async function loadNotifHist(){
 // POPUP CAMPEÓN — Ind. Santa Fe · Gran Final S2 2026
 // ══════════════════════════════════════════════════════════════════
 (function(){
-  // Show once per session
-  if(sessionStorage.getItem('gf_popup_seen')) return;
-  // Delay so app finishes rendering first
-  setTimeout(function(){
-    sessionStorage.setItem('gf_popup_seen','1');
-    _buildChampPopup();
-  }, 1200);
+  _buildChampPopup();
 })();
 
 function _buildChampPopup(){
@@ -8508,7 +8502,6 @@ function _gfSubmit(){
   document.querySelectorAll('.gf-rule,.gf-sponsor,.gf-survey').forEach(function(e){e.style.display='none';});
   var succ=document.getElementById('gf-success');succ.style.display='block';
   succ.classList.add('show');
-  setTimeout(_gfClose,4000);
 }
 
 function _gfClose(){
