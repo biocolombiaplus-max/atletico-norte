@@ -20,7 +20,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>
-var APP_VER='9.51';
+var APP_VER='9.52';
 // ── Version-check: bypasses Cloudflare CDN cache via unique timestamp URL ──
 // Works even when the SW is unregistered (e.g. users stuck on v8.98).
 // /version.json?_t=TIMESTAMP is always a CDN cache-miss → fetches live file.
@@ -8228,6 +8228,15 @@ function _buildChampPopup(){
   position:relative;
   max-height:92vh;overflow-y:auto;
 }
+#gf-close{
+  position:absolute;top:14px;right:14px;z-index:10;
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+  color:rgba(255,255,255,.75);font-size:18px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .2s,color .2s;
+}
+#gf-close:hover{background:rgba(255,255,255,.22);color:#fff;}
 @keyframes gfSlideUp{from{transform:translateY(44px);opacity:0}to{transform:translateY(0);opacity:1}}
 #gf-card::-webkit-scrollbar{width:0}
 .gf-topbar{
@@ -8369,6 +8378,7 @@ function _buildChampPopup(){
   el.id='gf-overlay';
   el.innerHTML=`
 <div id="gf-card">
+  <button id="gf-close" onclick="document.getElementById('gf-overlay').remove()" title="Cerrar">✕</button>
   <div class="gf-topbar"></div>
   <div class="gf-hero" id="gf-hero">
     <span class="gf-sparkle">✦</span>
