@@ -20,7 +20,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>
-var APP_VER='9.52';
+var APP_VER='9.53';
 // ── Version-check: bypasses Cloudflare CDN cache via unique timestamp URL ──
 // Works even when the SW is unregistered (e.g. users stuck on v8.98).
 // /version.json?_t=TIMESTAMP is always a CDN cache-miss → fetches live file.
@@ -8244,46 +8244,47 @@ function _buildChampPopup(){
   background:linear-gradient(90deg,#6a3200,#c97d00,#f8c000,#FFD700,#ffe88a,#FFD700,#f8c000,#c97d00,#6a3200);
 }
 .gf-hero{
-  padding:26px 20px 18px;text-align:center;position:relative;
+  padding:14px 20px 16px;text-align:center;position:relative;
 }
 .gf-hero::before{
   content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse at 50% 0%,rgba(200,16,46,.2) 0%,transparent 68%);
+  background:radial-gradient(ellipse at 50% 0%,rgba(200,16,46,.18) 0%,transparent 65%);
   pointer-events:none;
 }
-.gf-sparkle{position:absolute;top:14px;right:18px;font-size:18px;opacity:.55;animation:gfSpin 5s linear infinite;}
-.gf-sparkle2{position:absolute;top:22px;left:18px;font-size:13px;opacity:.4;animation:gfSpin 7s linear infinite reverse;}
+.gf-sparkle{position:absolute;top:10px;right:18px;font-size:14px;opacity:.45;animation:gfSpin 5s linear infinite;}
+.gf-sparkle2{position:absolute;top:16px;left:18px;font-size:10px;opacity:.35;animation:gfSpin 7s linear infinite reverse;}
 @keyframes gfSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 .gf-trophy{
-  font-size:72px;line-height:1;display:block;margin-bottom:6px;
-  filter:drop-shadow(0 0 28px rgba(245,197,24,.75));
+  font-size:52px;line-height:1;display:block;margin-bottom:4px;
+  filter:drop-shadow(0 0 22px rgba(245,197,24,.75));
   animation:gfBounce 2.2s ease-in-out infinite;
 }
-@keyframes gfBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.05)}}
+@keyframes gfBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.04)}}
 .gf-eyebrow{
-  font-size:10px;font-weight:700;letter-spacing:5px;
-  color:rgba(245,197,24,.72);text-transform:uppercase;margin-bottom:4px;
+  font-size:9px;font-weight:700;letter-spacing:5px;
+  color:rgba(245,197,24,.70);text-transform:uppercase;margin-bottom:3px;
 }
 .gf-title{
-  font-size:46px;font-weight:900;line-height:1;letter-spacing:2px;
+  font-size:40px;font-weight:900;line-height:1;letter-spacing:2px;
   background:linear-gradient(180deg,#fff 0%,#ffe8a0 40%,#f5c518 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  background-clip:text;margin-bottom:14px;
+  background-clip:text;margin-bottom:12px;
 }
 .gf-badge{
-  width:88px;height:88px;margin:0 auto 10px;
-  background:linear-gradient(135deg,#8a0a1e,#c8102e);
-  border-radius:50%;border:3px solid #FFD700;
-  box-shadow:0 0 36px rgba(200,16,46,.45),0 0 70px rgba(245,197,24,.18);
+  width:96px;height:96px;margin:0 auto 10px;
+  border-radius:14px;border:2.5px solid #FFD700;
+  box-shadow:0 0 28px rgba(200,16,46,.5),0 0 60px rgba(245,197,24,.2);
   display:flex;align-items:center;justify-content:center;
-  font-size:34px;
+  overflow:hidden;background:linear-gradient(135deg,#7a0018,#c8102e);
   animation:gfGlow 2.8s ease-in-out infinite;
 }
+.gf-badge img{width:100%;height:100%;object-fit:contain;}
+.gf-badge-svg{width:68px;height:68px;}
 @keyframes gfGlow{
-  0%,100%{box-shadow:0 0 36px rgba(200,16,46,.45),0 0 70px rgba(245,197,24,.18)}
-  50%{box-shadow:0 0 52px rgba(200,16,46,.65),0 0 100px rgba(245,197,24,.3)}
+  0%,100%{box-shadow:0 0 28px rgba(200,16,46,.5),0 0 60px rgba(245,197,24,.2)}
+  50%{box-shadow:0 0 44px rgba(200,16,46,.7),0 0 90px rgba(245,197,24,.35)}
 }
-.gf-team-name{font-size:26px;font-weight:900;letter-spacing:1px;color:#fff;margin-bottom:3px;}
+.gf-team-name{font-size:24px;font-weight:900;letter-spacing:1px;color:#fff;margin-bottom:3px;}
 .gf-team-sub{font-size:12px;color:rgba(255,255,255,.45);letter-spacing:1px;}
 .gf-score{
   display:inline-flex;align-items:center;gap:10px;
@@ -8386,7 +8387,15 @@ function _buildChampPopup(){
     <span class="gf-trophy">🏆</span>
     <p class="gf-eyebrow">Liga Interna · S2 2026</p>
     <h2 class="gf-title">¡CAMPEÓN!</h2>
-    <div class="gf-badge">⚽</div>
+    <div class="gf-badge" id="gf-badge-wrap">
+      <svg class="gf-badge-svg" viewBox="0 0 68 68" xmlns="http://www.w3.org/2000/svg">
+        <path d="M34 4 L60 16 L60 36 Q60 54 34 64 Q8 54 8 36 L8 16 Z" fill="#c8102e" stroke="#FFD700" stroke-width="2.5"/>
+        <path d="M34 10 L56 20 L56 36 Q56 51 34 60 Q12 51 12 36 L12 20 Z" fill="#a00020"/>
+        <text x="34" y="30" font-family="Arial Black,sans-serif" font-weight="900" font-size="8" fill="#FFD700" text-anchor="middle" letter-spacing="1">IND.</text>
+        <text x="34" y="42" font-family="Arial Black,sans-serif" font-weight="900" font-size="10" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">SANTA</text>
+        <text x="34" y="53" font-family="Arial Black,sans-serif" font-weight="900" font-size="10" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">FE</text>
+      </svg>
+    </div>
     <p class="gf-team-name">IND. SANTA FE</p>
     <p class="gf-team-sub">Atlético Norte F.C. · Gran Final 2026</p>
     <div class="gf-score">
@@ -8461,6 +8470,21 @@ function _buildChampPopup(){
   </div>
 </div>`;
   document.body.appendChild(el);
+
+  // ── Load Santa Fe badge (team 4) ────────────────────────────────
+  (function(){
+    var wrap=document.getElementById('gf-badge-wrap');
+    if(!wrap)return;
+    var src=(typeof custBadges!=='undefined'&&custBadges[4])?custBadges[4]:null;
+    if(!src&&typeof db!=='undefined'){
+      db.ref('/teamBadges/4').once('value',function(s){
+        var v=s.val();
+        if(v&&wrap){wrap.innerHTML='<img src="'+v+'" style="width:100%;height:100%;object-fit:contain"/>';}
+      });
+    } else if(src&&wrap){
+      wrap.innerHTML='<img src="'+src+'" style="width:100%;height:100%;object-fit:contain"/>';
+    }
+  })();
 
   // ── Score from Firebase ──────────────────────────────────────────
   if(typeof db!=='undefined'){
